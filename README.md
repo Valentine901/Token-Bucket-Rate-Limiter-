@@ -43,17 +43,14 @@ content-type: application/json
 
 ```
 app/
-    token_bucket.py // contains the token bucket logics
-
-    guard.py // checks for request and error (Exception) handling
-
-    rate_limiter.py // handles the limit request logic
-
-    key_finder.py // gets API key and IP address
-
-    deps.py // handles dependency and returns 429
+  token_bucket.py    # refill, spend and retry_after for one user
+  rate_limiter.py    # one bucket per key
+  key_finder.py      # API key first, IP address as fallback
+  guard.py           # check_request and RateLimitExceeded
+  deps.py            # FastAPI dependency that returns 429
 tests/
 main.py
+requirements.txt
 ```
 
 
